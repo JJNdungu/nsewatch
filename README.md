@@ -123,6 +123,28 @@ recessive line rather than confused with live quotes, and re-importing the same
 file changes nothing. Readings far apart in time are never cross-checked against
 each other: a 2022 close and today's quote are not two sources disagreeing.
 
+## Building a Windows executable
+
+The app needs nothing installed to *run* from source. To hand someone a single
+double-clickable file instead, PyInstaller will bundle the interpreter with it —
+a build-time dependency only; the resulting executable needs no Python.
+
+```bash
+pip install pyinstaller
+python -c "import nsewatch,pathlib; pathlib.Path('nsewatch.ico').write_bytes(nsewatch.ico_bytes())"
+python -m PyInstaller --name nsewatch --onefile --noconsole --icon nsewatch.ico nsewatch.py
+```
+
+The executable appears in `dist/`. Run with no arguments it opens the window;
+every command works the same as the script (`nsewatch.exe status`, `nsewatch.exe
+list`). It is deliberately not committed: it is a build artefact, it is large,
+and it goes stale the moment the source changes.
+
+To keep it collecting prices whether or not a window is open, register a
+scheduled task that starts it at logon and re-checks every few minutes, ignoring
+the start if it is already running. Windows' own *restart on failure* setting
+does not cover a killed process — a repeating trigger does.
+
 ## Sources
 
 Every configured source is queried on each pass and the results are compared. A
