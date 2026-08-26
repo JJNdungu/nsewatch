@@ -1,0 +1,24 @@
+# Build artefacts
+nsewatch.exe
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+
+# Machine-specific shortcuts (absolute paths, one user's install)
+*.lnk
+
+# Local tooling preferences
+.claude/
+
+# Never commit data or credentials. These normally live in ~/.config and
+# ~/.local/share, but are listed here in case anyone points NSEWATCH_CONFIG
+# or NSEWATCH_DB at the working directory.
+config.json
+*.db
+*.sqlite
+prices*.csv
+readings-*.csv
+nse_symbols.json
+runtime.json

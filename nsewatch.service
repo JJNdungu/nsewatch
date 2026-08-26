@@ -1,0 +1,27 @@
+[Unit]
+Description=nsewatch share price monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust this path to wherever you put nsewatch.py
+ExecStart=/usr/bin/python3 %h/bin/nsewatch.py watch --interval 300 --market-hours
+# Secrets go here (mode 600), not in this file:
+#   ANTHROPIC_API_KEY=sk-ant-...
+#   RAPIDAPI_KEY=...
+EnvironmentFile=-%h/.config/nsewatch/env
+Restart=on-failure
+RestartSec=60
+# The app exits deliberately after three empty rounds; don't fight it in a loop.
+StartLimitBurst=3
+StartLimitIntervalSec=900
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/nsewatch
+
+[Install]
+WantedBy=default.target
